@@ -16,6 +16,5 @@ ktlint {
     version = provider { libs.findVersion("ktlint").get().requiredVersion }
     filter {
         exclude { it.file.invariantSeparatorsPath.contains("/build/generated") }
-        exclude { it.file.invariantSeparatorsPath.contains("/build/kspCaches/") }
     }
 }

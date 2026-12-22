@@ -94,16 +94,14 @@ tasks.register("checkGeneratedFiles") {
     }
 }
 
-tasks.register("ktlintCheckAll") {
-    group = "datadog"
-    description = "Runs code format check with ktlint for both main and included (`:build-config`) builds."
-    dependsOn(allprojects.mapNotNull { project -> project.tasks.named { it == "ktlintCheck" } })
-    dependsOn(gradle.includedBuild("build-config").task(":ktlintCheck"))
-}
-
-tasks.register("ktlintFormatAll") {
-    group = "datadog"
-    description = "Runs code formatting with ktlint for both main and included (`:build-config`) builds."
-    dependsOn(allprojects.mapNotNull { project -> project.tasks.named { it == "ktlintFormat" } })
-    dependsOn(gradle.includedBuild("build-config").task(":ktlintFormat"))
+mapOf(
+    "ktlintCheck" to "Checks Kotlin code style in the main build and included build config.",
+    "ktlintFormat" to "Formats Kotlin code in the main build and included build config."
+).forEach { (taskName, taskDescription) ->
+    tasks.register("${taskName}All") {
+        group = "datadog"
+        description = taskDescription
+        dependsOn(allprojects.map { project -> project.tasks.named { it == taskName } })
+        dependsOn(gradle.includedBuild("build-config").task(":$taskName"))
+    }
 }

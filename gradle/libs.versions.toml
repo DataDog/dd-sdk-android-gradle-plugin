@@ -33,10 +33,10 @@ elmyr = "1.3.1"
 mockitoKotlin = "6.3.0"
 
 # Tools
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 dokka = "2.2.0"
-ktlint = "1.8.0"
-ktlintGradlePlugin = "14.2.0"
+ktlint = "2.0.0"
+ktlintGradlePlugin = "15.0.1"
 kover = "0.9.8"
 
 gradlePluginPublishPlugin = "2.1.1"
@@ -64,6 +64,7 @@ lifecycleRuntimeKtx = "2.8.7"
 androidToolsGradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "androidToolsPlugin" }
 androidToolsCommon = { module = "com.android.tools:common", version.ref = "androidToolsCommon" }
 kotlinGradlePluginApi = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin-api", version.ref = "kotlinBuildscript" }
+kotlinGradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlinBuildscript" }
 kotlinGradlePlugin20 = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin20" }
 kotlinGradlePluginApi21 = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin-api", version.ref = "kotlin21" }
 kotlinGradlePlugin21 = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin21" }

@@ -1,18 +1,35 @@
 Component,Origin,License,Copyright
+build,ch.qos.logback,EPL-2.0,"Copyright (C) 1999-2015, QOS.ch"
 build,com.android.tools.build,Apache-2.0,Copyright (C) 2013 The Android Open Source Project
 build,com.android.tools.lint,Apache-2.0,Copyright (C) 2013 The Android Open Source Project
 build,com.android.tools.utp,Apache-2.0,Copyright (C) 2013 The Android Open Source Project
+build,com.fasterxml,Apache-2.0,"Copyright (c) 2006- Tatu Saloranta"
+build,com.github.ajalt.clikt,Apache-2.0,"Copyright clikt authors"
+build,com.github.ajalt.colormath,MIT,"Copyright 2021 AJ Alt"
+build,com.github.ajalt.mordant,Apache-2.0,"Copyright Mordant contributors"
+build,com.github.ben-manes.caffeine,Apache-2.0,"Copyright 2014 Ben Manes"
+build,com.google.auto.value,Apache-2.0,"Copyright 2013 Google LLC"
 build,com.google.testing.platform,Apache-2.0,Copyright (C) 2021 The Android Open Source Project
 build,com.pinterest,MIT,"Copyright 2019 Pinterest Inc, Copyright 2016-2019 Stanley Shyiko"
 build,com.pinterest.ktlint,MIT,"Copyright 2019 Pinterest Inc, Copyright 2016-2019 Stanley Shyiko"
 build,dev.detekt,Apache-2.0,Copyright 2016-2019 the original author or authors
 build,dev.drewhamilton.poko,Apache-2.0,Copyright 2020-Present Drew Hamilton
 build,io.github.detekt.sarif4k,Apache-2.0,"Copyright 2021 Artur Bosch & Contributors"
+build,io.github.ktlint.core,MIT,"Copyright 2026 Ktlint, Copyright 2019-2026 Pinterest, Inc., Copyright 2016-2019 Stanley Shyiko"
 build,io.github.oshai,Apache-2.0,"Copyright oshai authors"
+build,io.vavr,Apache-2.0,Copyright 2014-2021 Vavr
+build,net.java.dev.jna,"Apache-2.0","Copyright (c) 2007 Timothy Wall, All Rights Reserved"
+build,one.util,Apache-2.0,"Copyright 2015, 2019 StreamEx contributors"
+build,org.antlr,BSD-3-Clause,"Copyright (c) 2012-2022 The ANTLR Project"
+build,org.codehaus.woodstox,BSD 2-Clause,"Copyright (c) 2008 FasterXML LLC"
 build,org.ec4j.core,Apache-2.0,"Copyright (c) 2017 Angelo Zerr and other contributors"
+build,org.fusesource.jansi,Apache-2.0,"Copyright Jansi authors"
 build,org.jetbrains.dokka,Apache-2.0,"Copyright 2014-2019 JetBrains s.r.o. and Dokka project contributors."
 build,org.jetbrains.intellij.deps,LGPL-2.1-only,"Copyright (c) 2001-2002, Eric D. Friedman, Jason Baldridge, Copyright (c) 1999 CERN - European Organization for Nuclear Research"
 build,org.jetbrains.kotlinx,Apache-2.0,Copyright 2010-2019 JetBrains s.r.o. and Kotlin Programming Language contributors
+build,org.lz4,Apache-2.0,"Copyright lz4-java contributors"
+build,org.slf4j,MIT,"Copyright (c) 2004-2023 QOS.ch"
+build,oro,Apache-1.1,"Copyright (c) 2000-2002 The Apache Software Foundation"
 import,androidx.activity,Apache-2.0,Copyright 2018 The Android Open Source Project
 import,androidx.appcompat,Apache-2.0,Copyright 2018 The Android Open Source Project
 import,androidx.compose.material3,Apache-2.0,Copyright 2019 The Android Open Source Project
@@ -24,6 +41,7 @@ import,com.android.tools,Apache-2.0,"Copyright (c) 2005-2013, The Android Open S
 import,com.datadoghq,Apache-2.0,"Copyright 2017 Datadog, Inc"
 import,com.google.auto.service,Apache-2.0,Copyright 2013 Google LLC
 import,com.squareup.okhttp3,Apache-2.0,"Copyright 2019 Square, Inc"
+import,io.opentelemetry,Apache-2.0,Copyright 2019 The OpenTelemetry Authors
 import,org.bouncycastle,BouncyCastle-License,"Copyright (c) 2000 - 2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org)"
 import,org.jetbrains,Apache-2.0,Copyright 2010-2019 JetBrains s.r.o. and Kotlin Programming Language contributors
 import,org.jetbrains.kotlin,Apache-2.0,Copyright 2010-2019 JetBrains s.r.o. and Kotlin Programming Language contributors
@@ -61,13 +79,18 @@ import(test),androidx.viewpager,Apache-2.0,Copyright 2018 The Android Open Sourc
 import(test),androidx.window,Apache-2.0,Copyright 2018 The Android Open Source Project
 import(test),androidx.work,Apache-2.0,Copyright 2018 The Android Open Source Project
 import(test),com.github.xgouchet.Elmyr,MIT,Copyright 2017-2019 Xavier F. Gouchet
+import(test),com.google.code.findbugs,Apache-2.0,"Copyright (C) 2006, University of Maryland"
 import(test),com.google.code.gson,Apache-2.0,Copyright 2008 Google Inc
+import(test),com.google.errorprone,Apache-2.0,"Copyright 2018 The Error Prone Authors"
 import(test),com.google.guava,Apache-2.0,Copyright 2009 The Guava Authors
+import(test),com.google.j2objc,Apache-2.0,"Copyright (C) 2011 The Android Open Source Project"
 import(test),com.lyft.kronos,Apache-2.0,Copyright (C) 2018 Lyft Inc.
 import(test),com.squareup.okio,Apache-2.0,"Copyright 2013 Square, Inc"
 import(test),dev.zacsweers.kctfork,MPL-2.0,Copyright (C) 2023 Thilo Schuchort
+import(test),javax.inject,Apache-2.0,Copyright (C) 2009 The JSR-330 Expert Group
 import(test),net.wuerl.kotlin,Apache-2.0,Copyright 2016 Andreas Würl
 import(test),org.assertj,Apache-2.0,Copyright 2012-2019 the original author or authors
+import(test),org.checkerframework,"MIT","Copyright 2004-present by the Checker Framework developers"
 import(test),org.junit.jupiter,EPL-2.0,Copyright 2015-2019 the original author or authors
 import(test),org.junit.platform,EPL-2.0,Copyright 2015-2019 the original author or authors
 import(test),org.junit.vintage,EPL-2.0,Copyright 2015-2019 the original author or authors

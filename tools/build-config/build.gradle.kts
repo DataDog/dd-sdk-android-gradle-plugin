@@ -5,6 +5,7 @@
  */
 
 import dev.detekt.gradle.Detekt
+import dev.detekt.gradle.DetektCreateBaselineTask
 
 plugins {
     `kotlin-dsl`
@@ -17,11 +18,16 @@ detekt {
     basePath = layout.projectDirectory.dir("../..")
 }
 
+listOf(Detekt::class.java, DetektCreateBaselineTask::class.java).forEach { taskType ->
+    tasks.withType(taskType).configureEach {
+        // Gradle scripts need DSL context that Detekt can't resolve; the root detektScripts task checks them.
+        exclude("**/*.kts")
+        val buildDirectory = layout.buildDirectory
+        exclude { it.file.startsWith(buildDirectory.get().asFile) }
+    }
+}
+
 tasks.withType<Detekt>().configureEach {
-    // Gradle scripts need DSL context that Detekt can't resolve; the root detektScripts task checks them.
-    exclude("**/*.kts")
-    val buildDirectory = layout.buildDirectory
-    exclude { it.file.startsWith(buildDirectory.get().asFile) }
     reports {
         sarif.required = false
         html.required = false
@@ -46,7 +52,6 @@ ktlint {
     version = provider { libs.versions.ktlint.get() }
     filter {
         exclude { it.file.invariantSeparatorsPath.contains("/build/generated") }
-        exclude { it.file.invariantSeparatorsPath.contains("/build/kspCaches/") }
     }
 }
 
@@ -72,10 +77,16 @@ repositories {
     maven { setUrl("https://jitpack.io") }
 }
 
+val precompiledScriptPluginAccessors = configurations.dependencyScope("precompiledScriptPluginAccessors")
+configurations.named("precompiledScriptPluginAccessorsGenerationClasspath") {
+    extendsFrom(precompiledScriptPluginAccessors.get())
+}
+
 dependencies {
 
     // Dependencies used to configure the Gradle plugins
     compileOnly(libs.kotlinGradlePluginApi)
+    add(precompiledScriptPluginAccessors.name, libs.kotlinGradlePlugin)
     compileOnly(libs.ktlintGradlePlugin)
     compileOnly(libs.detektGradlePlugin)
     compileOnly(libs.dokkaGradlePlugin)
