@@ -125,9 +125,9 @@ same feature from a Java source code.
 
 ### Code style
 
-Our coding style is ensured by [KtLint](https://ktlint.github.io/), with the
-default settings. A KtLint check is ran on every PR to ensure that all new code
-follow this rule.
+Our coding style is checked by [KtLint](https://ktlint.github.io/), using the
+Android Studio style and the overrides in [.editorconfig](.editorconfig).
+KtLint runs on every PR through `./gradlew ktlintCheckAll`.
 
 Classes should group their methods in folding regions named after the declaring
 class. Private methods should be grouped in an `Internal` named folding region. 

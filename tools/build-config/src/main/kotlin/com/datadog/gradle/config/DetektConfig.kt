@@ -7,6 +7,7 @@
 package com.datadog.gradle.config
 
 import dev.detekt.gradle.Detekt
+import dev.detekt.gradle.DetektCreateBaselineTask
 import dev.detekt.gradle.extensions.DetektExtension
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
@@ -24,16 +25,23 @@ internal fun Project.detektConfig(ignoredFlavors: List<String>) {
         this.ignoredFlavors.addAll(ignoredFlavors)
     }
 
+    // Detekt's Kotlin compiler requires at least 2.2 for analysis.
+    val detektKotlinVersion = "2.2"
     tasks.withType<Detekt>().configureEach {
-        // generated sources (e.g. BuildConfig) are part of the compilations
-        val buildDirectory = layout.buildDirectory
-        exclude { it.file.startsWith(buildDirectory.get().asFile) }
+        apiVersion.set(detektKotlinVersion)
+        languageVersion.set(detektKotlinVersion)
+
         reports {
             sarif.required.set(false)
             html.required.set(false)
             checkstyle.required.set(false)
             markdown.required.set(false)
         }
+    }
+
+    tasks.withType<DetektCreateBaselineTask>().configureEach {
+        apiVersion.set(detektKotlinVersion)
+        languageVersion.set(detektKotlinVersion)
     }
 
     // Sources are only analyzed with type resolution, so the plain task is just an umbrella
